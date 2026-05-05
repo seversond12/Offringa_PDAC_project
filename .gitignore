@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+__pycache__/
+*.Rproj
+*.RData
+*.Rhistory
+data/*
+!data/.gitkeep
+analysis/.gitkeep
