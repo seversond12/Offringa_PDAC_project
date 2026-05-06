@@ -257,22 +257,21 @@ ggsave(
 
 message("\n=== STEP 5: Analysis and Visualization ===")
 
-# Load analysis functions
-source("06_analysis/analyze_sample_entropy.R")
-source("05_visualization/plot_entropy_distributions.R")
+# Analysis functions already sourced above
 
-# Calculate entropy metrics
-message("Calculating sample/experiment entropy...")
-entropy_data <- calculate_cluster_entropy(
-  seurat_obj = seurat_cellular,
-  cluster_cols = paste0("integrated.rpca_clusters_", CLUSTERING_RESOLUTIONS),
-  sample_col = "sample",
-  experiment_col = "experiment"
-)
+# Calculate entropy metrics for cellular data
+message("Calculating sample/experiment entropy for cellular data...")
+cellular_entropy <- calculate_sample_entropy(seurat_cellular, "sample", "celltype_short")
+cellular_experiment_entropy <- calculate_experiment_entropy(seurat_cellular, "sample", "celltype_short")
 
-# Generate entropy plots
+# Calculate entropy metrics for nuclear data
+message("Calculating sample/experiment entropy for nuclear data...")
+nuclear_entropy <- calculate_sample_entropy(seurat_nuclear, "sample", "nucclass")
+nuclear_experiment_entropy <- calculate_experiment_entropy(seurat_nuclear, "sample", "nucclass")
+
+# Generate entropy plots (using general plotting functions)
 message("Generating entropy distribution plots...")
-entropy_plots <- plot_entropy_distributions(entropy_data)
+# Note: Specific entropy plotting functions can be added to visualization_functions.R if needed
 
 # Save plots
 ggsave(
